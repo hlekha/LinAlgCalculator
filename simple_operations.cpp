@@ -1,6 +1,16 @@
 #include <iostream>
 #include <vector>
 
+using Matrix = std::vector<std::vector<double>>;
+
+void printMatrix(const Matrix& matrix) {
+    for (const auto& row : matrix) {
+        for (const auto& element : row) {
+            std::cout << element << " ";
+        }
+        std::cout << std::endl;
+    }
+}
 int main() {
 
     // Get the dimensions of the matrices from the user
@@ -51,20 +61,10 @@ int main() {
 
     // Print the matrices
     std::cout << "Matrix 1:" << std::endl;
-    for (int i = 0; i < rows1; ++i) {
-        for (int j = 0; j < cols1; ++j) {
-            std::cout << matrix1[i][j] << " ";
-        }
-        std::cout << std::endl;
-    }
+    printMatrix(matrix1);
+    
     std::cout << "Matrix 2:" << std::endl;
-
-    for (int i = 0; i < rows2; ++i) {
-        for (int j = 0; j < cols2; ++j) {
-            std::cout << matrix2[i][j] << " ";
-        }
-        std::cout << std::endl;
-    }
+    printMatrix(matrix2);
 
     // Matrix multiplication
     if (canMultiply) {
@@ -82,12 +82,7 @@ int main() {
     }
 
         // Print the result of matrix multiplication
-        for (int i = 0; i < rows1; ++i) {
-            for (int j = 0; j < cols2; ++j) {
-                std::cout << product[i][j] << " ";
-            }
-            std::cout << std::endl;
-        }
+        printMatrix(product);
     }
 
     // Matrix addition
@@ -102,12 +97,7 @@ int main() {
         }
         
         // Print the result of matrix addition
-        for (int i = 0; i < rows1; ++i) {
-            for (int j = 0; j < cols1; ++j) {
-                std::cout << summed[i][j] << " ";
-            }
-            std::cout << std::endl;
-        }
+        printMatrix(summed);
     }
     return 0;
 }
