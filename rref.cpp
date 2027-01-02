@@ -4,28 +4,24 @@
 using Matrix = std::vector<std::vector<double>>;
 
 // Function to swap two rows of a matrix
-Matrix swapRows(Matrix matrix, double row1, double row2) {
+void swapRows(Matrix matrix, size_t row1, size_t row2) {
     std::vector<double> temp = matrix[row1];
     matrix[row1] = matrix[row2];
-    matrix[row2] = temp;
-    return matrix;
-    
+    matrix[row2] = temp;    
 }
 
 // Function to multiply a row of a matrix by a scalar
-std::vector<double> scaleRow(std::vector<double> row, double scalar) {
+void scaleRow(std::vector<double> row, double scalar) {
     for (double &element : row) {
         element *= scalar;
     }
-    return row;
 }
 
 // Function to add a multiple of one row to another row of a matrix
-Matrix addRows(Matrix matrix, double targetRow, double ogRow, double scalar) {
+void addRows(Matrix matrix, double targetRow, double ogRow, double scalar) {
     for (size_t col = 0; col < matrix[targetRow].size(); ++col) {
         matrix[targetRow][col] += scalar * matrix[ogRow][col];
     }
-    return matrix;
 }
 
 // Creates augmented matrix with solution vector
@@ -45,7 +41,7 @@ Matrix RREF(Matrix matrix) {
             // Swap with a row below that has a non-zero element in the current column
             for (size_t i = row + 1; i < matrix.size(); ++i) {
                 if (matrix[i][row] != 0) {
-                    matrix = swapRows(matrix, row, i);
+                    swapRows(matrix, row, i);
                     pivot = matrix[row][row];
                     break;
                 }
@@ -55,11 +51,11 @@ Matrix RREF(Matrix matrix) {
             }
         }
         // Scale the current row to make the pivot element 1
-        matrix[row] = scaleRow(matrix[row], 1.0 / pivot);
+        scaleRow(matrix[row], 1.0 / pivot);
         // Eliminate all other entries in the current column
         for (size_t i = 0; i < matrix.size(); ++i) {
             if (i != row) {
-                matrix = addRows(matrix, i, row, -matrix[i][row]);
+                addRows(matrix, i, row, -matrix[i][row]);
             }
         }
     }
