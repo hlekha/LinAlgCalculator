@@ -1,8 +1,15 @@
 #include <iostream>
 #include <vector>
+#include "simple_operations.cpp"
+#include "rref.cpp"
+#include <utility>
+#include "solver.cpp"
+
+using Matrix = std::vector<std::vector<double>>;
+using Pivot = std::pair<int, int>;
+using Pivots = std::vector<Pivot>;
 
 int main() {
-    // Initialize the variables
     int rows;
     int cols;
 
@@ -28,24 +35,54 @@ int main() {
     }
 
     // Prints the matrix
-    for (int i = 0; i < rows; ++i) {
-        for (int j = 0; j < cols; ++j) {
-            std::cout << matrix[i][j] << " ";
-        }
-        std::cout << std::endl;
-    }
     std::cout << "Original matrix:" << std::endl;
 
+    printMatrix(matrix);
+    
+
     // Prints the transpose of the matrix
-    for (int i = 0; i < cols; ++i) {
-        for (int j = 0; j < rows; ++j) {
-            std::cout << transpose[i][j] << " ";
-        }
-        std::cout << std::endl;
-    }
-            
     std::cout << "Transpose of the matrix:" << std::endl;
 
+    printMatrix(transpose);
+
+    
+
+    std::cout << "Enter the solution vector b: ";
+    std::vector<double> b(rows, 0);
+    for (int i = 0; i < rows; ++i) {
+        std::cout << "Enter element [" << i << "]: ";
+        std::cin >> b[i];
+    }
+    
+    // Creates the augmented matrix with the solution vector
+    Matrix augmented = augmentedMatrix(matrix, b);
+    std::cout << "Augmented matrix:" << std::endl;
+    printMatrix(augmented);
+
+    // Computes the RREF of the augmented matrix
+    Matrix rrefAugmented = RREF(augmented);
+    std::cout << "RREF of the augmented matrix:" << std::endl;
+    printMatrix(rrefAugmented);
+
+    // Computes the RREF of the original matrix
+    size_t matrixRank = rank(findPivot(RREF(matrix)));
+    size_t augmatrixRank = rank(findPivot(RREF(augmented)));
  
+    if (matrixRank != augmatrixRank) {
+        std::cout << "The system is inconsistent." << std::endl;
+    } else {
+        std::cout << "The system is consistent." << std::endl;
+        if (matrixRank == cols) {
+            std::cout << "The system has a unique solution." << std::endl;
+            Pivots pivots = findPivot(RREF(matrix));
+            std::vector<double> solution = solveUnique(matrix, b, pivots);
+            std::cout << "Solution vector x:" << std::endl;
+            for (size_t i = 0; i < solution.size(); ++i) {
+                std::cout << "x[" << i << "] = " << solution[i] << std::endl;
+            }
+        } else {
+            std::cout << "The system has infinitely many solutions." << std::endl;
+        }
+    }
     return 0;
 }
